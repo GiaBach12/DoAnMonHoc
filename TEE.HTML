@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Áo phông - PY Studio - Thời trang streetwear chất lượng">
+  <title>Áo Phông - PY Studio</title>
+  <link rel="stylesheet" href="bootstrap-5.0.2-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,600,700' rel='stylesheet' type='text/css'>
+  
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Open Sans', sans-serif;
+      padding-top: 80px;
+    }
+    
+    /* Sidebar Styles */
+    #sidebar {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+      position: sticky;
+      top: 100px;
+    }
+    
+    #sidebar h3 {
+      color: #2c3e50;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #e74c3c;
+      font-weight: 600;
+    }
+    
+    .checklist ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 1.5rem;
+    }
+    
+    .checklist ul li {
+      margin-bottom: 0.5rem;
+    }
+    
+    .checklist ul li a {
+      color: #555;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: block;
+      padding: 0.5rem 0;
+      border-radius: 5px;
+    }
+    
+    .checklist ul li a:hover {
+      color: #e74c3c;
+      background-color: #f8f9fa;
+      padding-left: 10px;
+    }
+    
+    .sizes ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    
+    .sizes ul li a {
+      border: 2px solid #e9ecef;
+      padding: 8px 12px !important;
+      text-align: center;
+      min-width: 50px;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+    
+    .sizes ul li a:hover {
+      border-color: #e74c3c;
+      background-color: #e74c3c !important;
+      color: white !important;
+    }
+    
+    /* Product Grid Styles */
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    
+    .product {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+    
+    .product:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    
+    .make3D {
+      position: relative;
+      height: 400px;
+      perspective: 1000px;
+    }
+    
+    .product-front, .product-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      transition: transform 0.6s ease;
+    }
+    
+    .product-front {
+      transform: rotateY(0deg);
+    }
+    
+    .product-back {
+      transform: rotateY(180deg);
+      background: #f8f9fa;
+    }
+    
+    .product:hover .product-front {
+      transform: rotateY(-180deg);
+    }
+    
+    .product:hover .product-back {
+      transform: rotateY(0deg);
+    }
+    
+    .product img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+    
+    .image_overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+    
+    .product:hover .image_overlay {
+      opacity: 1;
+    }
+    
+    .add_to_cart, .view_gallery {
+      background: #e74c3c;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .add_to_cart:hover, .view_gallery:hover {
+      background: #c0392b;
+      transform: scale(1.05);
+    }
+    
+    .stats {
+      padding: 1.5rem;
+    }
+    
+    .product_price {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #e74c3c;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    
+    .product_name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #2c3e50;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    
+    .product-options {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e9ecef;
+    }
+    
+    .product-options strong {
+      display: block;
+      color: #2c3e50;
+      margin-bottom: 0.5rem;
+    }
+    
+    .colors {
+      display: flex;
+      gap: 8px;
+      margin-top: 0.5rem;
+    }
+    
+    .colors div {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #e9ecef;
+      cursor: pointer;
+    }
+    
+    .c-blue { background: #6e8cd5; }
+    .c-red { background: #f56060; }
+    .c-white { background: #ffffff; border: 1px solid #ddd; }
+    .c-green { background: #44c28d; }
+    
+    /* Checkout Button */
+    #checkout {
+      margin-top: 2rem;
+      text-align: center;
+    }
+    
+    #checkout a {
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      color: white;
+      padding: 12px 30px;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 600;
+      display: inline-block;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+    }
+    
+    #checkout a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+    }
+    
+    /* Cart Styles */
+    #cart {
+      background: #f8f9fa;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+    }
+    
+    .empty {
+      color: #7f8c8d;
+      font-style: italic;
+    }
+    
+    .quantity {
+      background: #e74c3c;
+      color: white;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-size: 0.8rem;
+      position: absolute;
+      top: -5px;
+      right: -5px;
+    }
+    
+    /* Price Range */
+    .price-range img {
+      width: 100%;
+      border-radius: 5px;
+    }
+    
+    /* Info Large Panel */
+    .info-large {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      padding: 2rem;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      z-index: 10;
+      overflow-y: auto;
+    }
+    
+    .product:hover .info-large {
+      transform: translateX(0);
+    }
+    
+    .info-large h4 {
+      color: #2c3e50;
+      margin-bottom: 1rem;
+    }
+    
+    .sku {
+      color: #7f8c8d;
+      margin-bottom: 1rem;
+    }
+    
+    .price-big {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 1.5rem;
+    }
+    
+    .price-big span {
+      text-decoration: line-through;
+      color: #7f8c8d;
+      margin-right: 0.5rem;
+    }
+    
+    .colors-large ul {
+      display: flex;
+      gap: 10px;
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0;
+    }
+    
+    .colors-large ul li a {
+      display: block;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      transition: border-color 0.3s ease;
+    }
+    
+    .colors-large ul li a:hover {
+      border-color: #2c3e50;
+    }
+    
+    .sizes-large {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 1rem 0;
+    }
+    
+    .sizes-large span {
+      padding: 8px 15px;
+      border: 2px solid #e9ecef;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .sizes-large span:hover {
+      border-color: #e74c3c;
+      background: #e74c3c;
+      color: white;
+    }
+    
+    .add-cart-large {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      margin-top: 1rem;
+    }
+    
+    .add-cart-large:hover {
+      background: #c0392b;
+      transform: translateY(-2px);
+    }
+    
+    /* Carousel Styles */
+    .carousel-container {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+    
+    .carousel-container li {
+      min-width: 100%;
+      list-style: none;
+    }
+    
+    .carousel-container img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      body {
+        padding-top: 70px;
+      }
+      
+      #grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      
+      #sidebar {
+        position: static;
+        margin-bottom: 1rem;
+      }
+      
+      .make3D {
+        height: 350px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- navbar -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top" style="background: linear-gradient(135deg, #2c3e50, #34495e);">
+    <div class="container">
+        <a class="navbar-brand d-flex justify-content-between align-items-center order-lg-0" href="index.html">
+            <span class="text-uppercase fw-lighter fa-2x ms-2 text-white">PY</span>
+        </a>
+
+        <div class="order-lg-2 nav-btns">
+            <button type="button" class="btn position-relative" aria-label="Tìm kiếm">
+                <i class="fa fa-search text-white"></i>
+            </button>
+            <button type="button" class="btn position-relative" aria-label="Tài khoản"> 
+                <a href="signup.html" class="text-decoration-none">
+                    <i class="fa fa-user text-white"></i>
+                </a>
+            </button>
+            <button type="button" class="btn position-relative" aria-label="Giỏ hàng">
+                <a href="cart.html" class="text-decoration-none">
+                    <i class="fa fa-shopping-cart text-white">
+                        <span class="quantity">0</span>
+                    </i>
+                </a>
+            </button>
+        </div>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse order-lg-1" id="navMenu">
+            <ul class="navbar-nav mx-auto text-center">
+                <li class="nav-item px-2 py-2">
+                    <a class="nav-link text-uppercase text-white" href="index.html">Trang chủ</a>
+                </li>
+                <li class="nav-item px-2 py-2">
+                    <a class="nav-link text-uppercase text-white" href="cart.html">Sản phẩm</a>
+                </li>
+                <li class="nav-item px-2 py-2">
+                    <a class="nav-link text-uppercase text-white" href="outlet.html">Outlet</a>
+                </li>
+                <li class="nav-item px-2 py-2 border-0">
+                    <a class="nav-link text-uppercase text-white" href="phobien.html">Phổ biến</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<!-- end of navbar -->
+
+<div class="container">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-3 col-md-4">
+            <div id="sidebar">
+                <h3>GIỎ HÀNG</h3>
+                <div id="cart">
+                    <span class="empty">Chưa có sản phẩm trong giỏ hàng.</span>       
+                </div>
+                
+                <h3>DANH MỤC</h3>
+                <div class="checklist categories">
+                    <ul>
+                        <li><a href="cart.html">Tất cả</a></li>
+                        <li><a href="jacket.html">Áo khoác</a></li>
+                        <li><a href="pant.html">Quần</a></li>
+                        <li><a href="tee.html" class="text-danger fw-bold">Áo phông</a></li>
+                        <li><a href="phukien.html">Phụ kiện</a></li>
+                        <li><a href="giay.html">Giày</a></li>
+                        <li><a href="trangsuc.html">Trang sức</a></li>
+                        <li><a href="khac.html">Khác</a></li>
+                    </ul>
+                </div>
+                
+                <h3>KÍCH THƯỚC</h3>
+                <div class="checklist sizes">
+                    <ul>
+                        <li><a href="#">XS</a></li>
+                        <li><a href="#">S</a></li>
+                        <li><a href="#">M</a></li>
+                        <li><a href="#">L</a></li>
+                        <li><a href="#">XL</a></li>
+                        <li><a href="#">XXL</a></li>
+                    </ul>        
+                </div>
+                
+                <h3>KHOẢNG GIÁ</h3>
+                <div class="price-range">
+                    <img src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/245657/price-range.png" alt="Khoảng giá sản phẩm từ 0$ đến 200$" />
+                    <div class="d-flex justify-content-between mt-2">
+                        <small>0$</small>
+                        <small>200$</small>
+                    </div>
+                </div>
+                
+                <div id="checkout">
+                    <a href="snippets.html" class="btn btn-danger w-100">Thanh toán</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="col-lg-9 col-md-8">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3 mb-0">ÁO PHÔNG</h1>
+                <div class="text-muted">Hiển thị 3 sản phẩm</div>
+            </div>
+            
+            <div id="grid">
+                <!-- Product 1 -->
+                <div class="product">
+                    <div class="info-large">
+                        <h4>TEE TREEDARK</h4>
+                        <div class="sku">
+                            MÃ SP: <strong>89356</strong>
+                        </div>
+                         
+                        <div class="price-big">
+                            <span>$43</span> $39
+                        </div>
+                         
+                        <h5>MÀU SẮC</h5>
+                        <div class="colors-large">
+                            <ul>
+                                <li><a href="#" style="background:#222" title="Đen"></a></li>
+                                <li><a href="#" style="background:#6e8cd5" title="Xanh dương"></a></li>
+                                <li><a href="#" style="background:#f56060" title="Đỏ"></a></li>
+                                <li><a href="#" style="background:#44c28d" title="Xanh lá"></a></li>
+                            </ul> 
+                        </div>
+        
+                        <h5>KÍCH THƯỚC</h5>
+                        <div class="sizes-large">
+                            <span>XS</span>
+                            <span>S</span>
+                            <span>M</span>
+                            <span>L</span>
+                            <span>XL</span>
+                            <span>XXL</span>
+                        </div>
+                        
+                        <button class="add-cart-large">Thêm vào giỏ</button>                          
+                    </div>
+                    
+                    <div class="make3D">
+                        <div class="product-front">
+                            <div class="shadow"></div>
+                            <img src="images/ao2.jpeg" alt="Áo thun TEE-TREEDARK màu đen" />
+                            <div class="image_overlay">
+                                <div class="add_to_cart">Thêm vào giỏ</div>
+                                <div class="view_gallery">Chi tiết</div>
+                            </div>
+                            <div class="stats">        	
+                                <div class="stats-container">
+                                    <span class="product_price">$50</span>
+                                    <span class="product_name">TEE-TREEDARK</span>    
+                                    <p>Áo thun chất liệu cotton mềm mại</p>                                            
+                                    
+                                    <div class="product-options">
+                                        <strong>KÍCH THƯỚC</strong>
+                                        <span>XS, S, M, L, XL, XXL</span>
+                                        <strong>MÀU SẮC</strong>
+                                        <div class="colors">
+                                            <div class="c-blue" title="Xanh dương"></div>
+                                            <div class="c-red" title="Đỏ"></div>
+                                            <div class="c-white" title="Trắng"></div>
+                                            <div class="c-green" title="Xanh lá"></div>
+                                        </div>
+                                    </div>                       
+                                </div>                         
+                            </div>
+                        </div>
+                        
+                        <div class="product-back">
+                            <div class="shadow"></div>
+                            <div class="carousel">
+                                <ul class="carousel-container">
+                                    <li><img src="images/ao2.jpeg" alt="TEE-TREEDARK - Góc nhìn 1" /></li>
+                                    <li><img src="images/ao2-3.jpeg" alt="TEE-TREEDARK - Góc nhìn 2" /></li>
+                                    <li><img src="images/ao2-2.jpeg" alt="TEE-TREEDARK - Góc nhìn 3" /></li>
+                                </ul>
+                            </div>
+                        </div>	  
+                    </div>	
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product">
+                    <div class="info-large">
+                        <h4>TEE LUMOON</h4>
+                        <div class="sku">
+                            MÃ SP: <strong>89357</strong>
+                        </div>
+                         
+                        <div class="price-big">
+                            <span>$89</span> $79
+                        </div>
+                         
+                        <h5>MÀU SẮC</h5>
+                        <div class="colors-large">
+                            <ul>
+                                <li><a href="#" style="background:#222" title="Đen"></a></li>
+                                <li><a href="#" style="background:#6e8cd5" title="Xanh dương"></a></li>
+                                <li><a href="#" style="background:#f56060" title="Đỏ"></a></li>
+                                <li><a href="#" style="background:#44c28d" title="Xanh lá"></a></li>
+                            </ul> 
+                        </div>
+        
+                        <h5>KÍCH THƯỚC</h5>
+                        <div class="sizes-large">
+                            <span>XS</span>
+                            <span>S</span>
+                            <span>M</span>
+                            <span>L</span>
+                            <span>XL</span>
+                            <span>XXL</span>
+                        </div>
+                        
+                        <button class="add-cart-large">Thêm vào giỏ</button>                          
+                    </div>
+                    
+                    <div class="make3D">
+                        <div class="product-front">
+                            <div class="shadow"></div>
+                            <img src="images/ao1.jpeg" alt="Áo thun TEE-LUMOON thiết kế mặt trăng" />
+                            <div class="image_overlay">
+                                <div class="add_to_cart">Thêm vào giỏ</div>
+                                <div class="view_gallery">Chi tiết</div>
+                            </div>
+                            <div class="stats">        	
+                                <div class="stats-container">
+                                    <span class="product_price">$79</span>
+                                    <span class="product_name">TEE-LUMOON</span>    
+                                    <p>Thiết kế mặt trăng độc đáo</p>                                            
+                                    
+                                    <div class="product-options">
+                                        <strong>KÍCH THƯỚC</strong>
+                                        <span>XS, S, M, L, XL, XXL</span>
+                                        <strong>MÀU SẮC</strong>
+                                        <div class="colors">
+                                            <div class="c-blue" title="Xanh dương"></div>
+                                            <div class="c-red" title="Đỏ"></div>
+                                            <div class="c-white" title="Trắng"></div>
+                                            <div class="c-green" title="Xanh lá"></div>
+                                        </div>
+                                    </div>                       
+                                </div>                         
+                            </div>
+                        </div>
+                        
+                        <div class="product-back">
+                            <div class="shadow"></div>
+                            <div class="carousel">
+                                <ul class="carousel-container">
+                                    <li><img src="images/ao1-2.jpeg" alt="TEE-LUMOON - Góc nhìn 1" /></li>
+                                    <li><img src="images/ao1-3.jpeg" alt="TEE-LUMOON - Góc nhìn 2" /></li>
+                                    <li><img src="images/ao1.jpeg" alt="TEE-LUMOON - Góc nhìn 3" /></li>
+                                </ul>
+                            </div>
+                        </div>	  
+                    </div>	
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product">
+                    <div class="info-large">
+                        <h4>TEE MOON</h4>
+                        <div class="sku">
+                            MÃ SP: <strong>89358</strong>
+                        </div>
+                         
+                        <div class="price-big">
+                            <span>$45</span> $39
+                        </div>
+                         
+                        <h5>MÀU SẮC</h5>
+                        <div class="colors-large">
+                            <ul>
+                                <li><a href="#" style="background:#222" title="Đen"></a></li>
+                                <li><a href="#" style="background:#6e8cd5" title="Xanh dương"></a></li>
+                                <li><a href="#" style="background:#f56060" title="Đỏ"></a></li>
+                                <li><a href="#" style="background:#44c28d" title="Xanh lá"></a></li>
+                            </ul> 
+                        </div>
+        
+                        <h5>KÍCH THƯỚC</h5>
+                        <div class="sizes-large">
+                            <span>XS</span>
+                            <span>S</span>
+                            <span>M</span>
+                            <span>L</span>
+                            <span>XL</span>
+                            <span>XXL</span>
+                        </div>
+                        
+                        <button class="add-cart-large">Thêm vào giỏ</button>                          
+                    </div>
+                    
+                    <div class="make3D">
+                        <div class="product-front">
+                            <div class="shadow"></div>
+                            <img src="images/t-shirt.jpeg" alt="Áo thun TEE-MOON basic" />
+                            <div class="image_overlay">
+                                <div class="add_to_cart">Thêm vào giỏ</div>
+                                <div class="view_gallery">Chi tiết</div>
+                            </div>
+                            <div class="stats">        	
+                                <div class="stats-container">
+                                    <span class="product_price">$39</span>
+                                    <span class="product_name">TEE-MOON</span>    
+                                    <p>Áo thun basic form rộng</p>                                            
+                                    
+                                    <div class="product-options">
+                                        <strong>KÍCH THƯỚC</strong>
+                                        <span>XS, S, M, L, XL, XXL</span>
+                                        <strong>MÀU SẮC</strong>
+                                        <div class="colors">
+                                            <div class="c-blue" title="Xanh dương"></div>
+                                            <div class="c-red" title="Đỏ"></div>
+                                            <div class="c-white" title="Trắng"></div>
+                                            <div class="c-green" title="Xanh lá"></div>
+                                        </div>
+                                    </div>                       
+                                </div>                         
+                            </div>
+                        </div>
+                        
+                        <div class="product-back">
+                            <div class="shadow"></div>
+                            <div class="carousel">
+                                <ul class="carousel-container">
+                                    <li><img src="images/t-shirt.jpeg" alt="TEE-MOON - Góc nhìn 1" /></li>
+                                    <li><img src="images/t-shirt.jpeg" alt="TEE-MOON - Góc nhìn 2" /></li>
+                                </ul>
+                            </div>
+                        </div>	  
+                    </div>	
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="py-5 bg-dark text-white mt-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <h5 class="text-uppercase mb-3">Về Chúng Tôi</h5>
+                <p class="text-muted">
+                    Website bán lẻ thời trang trực tuyến với các thiết kế được lấy cảm hứng từ tinh thần của người trẻ 
+                    và những màu sắc đặc trưng của Hà Nội. Phong cách mà PY Studio hướng tới là sự kết hợp giữa văn hóa 
+                    Hip Hop hiện đại với những món đồ có thể mặc thường ngày.
+                </p>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <h5 class="fw-light mb-3">Kết Nối Nhanh</h5>
+                <ul class="list-unstyled">
+                    <li class="my-2">
+                        <a href="index.html" class="text-white text-decoration-none">
+                            <i class="fas fa-chevron-right me-2 small"></i> Trang Chủ
+                        </a>
+                    </li>
+                    <li class="my-2">
+                        <a href="cart.html" class="text-white text-decoration-none">
+                            <i class="fas fa-chevron-right me-2 small"></i> Sản Phẩm
+                        </a>
+                    </li>
+                    <li class="my-2">
+                        <a href="outlet.html" class="text-white text-decoration-none">
+                            <i class="fas fa-chevron-right me-2 small"></i> Outlet
+                        </a>
+                    </li>
+                    <li class="my-2">
+                        <a href="phobien.html" class="text-white text-decoration-none">
+                            <i class="fas fa-chevron-right me-2 small"></i> Phổ Biến
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <h5 class="fw-light mb-3">Địa Chỉ</h5>
+                <div class="d-flex align-items-start my-2">
+                    <i class="fas fa-map-marker-alt me-3 mt-1"></i>
+                    <span>Đường Dang Thuy Tram, Bình Thạnh, TP.HCM</span>
+                </div>
+                <div class="d-flex align-items-start my-2">
+                    <i class="fas fa-envelope me-3 mt-1"></i>
+                    <a href="mailto:py.support@gmail.com" class="text-white text-decoration-none">py.support@gmail.com</a>
+                </div>
+                <div class="d-flex align-items-start my-2">
+                    <i class="fas fa-phone-alt me-3 mt-1"></i>
+                    <a href="tel:0338212139" class="text-white text-decoration-none">0338 212 139</a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <h5 class="fw-light mb-3">Theo Dõi Chúng Tôi</h5>
+                <div class="social-links">
+                    <a href="#" class="text-white me-3 fs-5" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-white me-3 fs-5" aria-label="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-white me-3 fs-5" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-white me-3 fs-5" aria-label="Pinterest">
+                        <i class="fab fa-pinterest"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <hr class="my-4 border-light">
+        
+        <div class="row">
+            <div class="col-12 text-center">
+                <p class="text-muted mb-0">
+                    &copy; 2024 PY Studio. Tất cả quyền được bảo lưu.
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script src="bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="js/cart.js"></script>
+
+<script>
+    // Cart functionality
+    let cartCount = 0;
+    
+    function updateCart() {
+        $('.quantity').text(cartCount);
+        if (cartCount > 0) {
+            $('#cart .empty').hide();
+        } else {
+            $('#cart .empty').show();
+        }
+    }
+    
+    // Add to cart functionality
+    $('.add_to_cart, .add-cart-large').on('click', function(e) {
+        e.preventDefault();
+        cartCount++;
+        updateCart();
+        
+        // Show success message
+        const productName = $(this).closest('.product').find('.product_name').text();
+        alert(`Đã thêm ${productName} vào giỏ hàng!`);
+    });
+    
+    // Initialize cart
+    updateCart();
+</script>
+
+</body>
+</html>

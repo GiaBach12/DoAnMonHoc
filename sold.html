@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sản phẩm ngừng bán - PY Studio">
+  <title>Sản Phẩm Ngừng Bán - PY Studio</title>
+  <link rel="stylesheet" href="bootstrap-5.0.2-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,600,700' rel='stylesheet' type='text/css'>
+  
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Open Sans', sans-serif;
+    }
+    
+    .cart-container {
+      margin-top: 100px;
+      min-height: calc(100vh - 200px);
+    }
+    
+    /* Sidebar Styles */
+    #sidebar {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+    }
+    
+    #sidebar h3 {
+      color: #2c3e50;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #e74c3c;
+      font-weight: 600;
+    }
+    
+    .checklist ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 1.5rem;
+    }
+    
+    .checklist ul li {
+      margin-bottom: 0.5rem;
+    }
+    
+    .checklist ul li a {
+      color: #555;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: block;
+      padding: 0.5rem 0;
+      border-radius: 5px;
+    }
+    
+    .checklist ul li a:hover {
+      color: #e74c3c;
+      background-color: #f8f9fa;
+      padding-left: 10px;
+    }
+    
+    .sizes ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    
+    .sizes ul li a {
+      border: 2px solid #e9ecef;
+      padding: 8px 12px !important;
+      text-align: center;
+      min-width: 50px;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+    
+    .sizes ul li a:hover {
+      border-color: #e74c3c;
+      background-color: #e74c3c !important;
+      color: white !important;
+    }
+    
+    /* Sold Out Section */
+    .sold-out-section {
+      background: white;
+      border-radius: 15px;
+      padding: 3rem 2rem;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      margin-top: 2rem;
+    }
+    
+    .sold-out-icon {
+      font-size: 4rem;
+      color: #bdc3c7;
+      margin-bottom: 1.5rem;
+    }
+    
+    .sold-out-title {
+      color: #2c3e50;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    
+    .sold-out-message {
+      color: #7f8c8d;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .sold-out-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    
+    .feature-card {
+      background: #f8f9fa;
+      padding: 2rem;
+      border-radius: 10px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .feature-icon {
+      font-size: 2.5rem;
+      color: #e74c3c;
+      margin-bottom: 1rem;
+    }
+    
+    .feature-title {
+      color: #2c3e50;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    
+    .feature-desc {
+      color: #7f8c8d;
+      font-size: 0.9rem;
+    }
+    
+    /* Checkout Button */
+    #checkout {
+      margin-top: 2rem;
+      text-align: center;
+    }
+    
+    #checkout a {
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      color: white;
+      padding: 12px 30px;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 600;
+      display: inline-block;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+    }
+    
+    #checkout a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+    }
+    
+    /* Cart Styles */
+    #cart {
+      background: #f8f9fa;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+    }
+    
+    .empty {
+      color: #7f8c8d;
+      font-style: italic;
+    }
+    
+    .quantity {
+      background: #e74c3c;
+      color: white;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-size: 0.8rem;
+      position: absolute;
+      top: -5px;
+      right: -5px;
+    }
+    
+    /* Price Range */
+    .price-range img {
+      width: 100%;
+      border-radius: 5px;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .cart-container {
+        margin-top: 80px;
+      }
+      
+      #sidebar {
+        margin-bottom: 1rem;
+      }
+      
+      .sold-out-section {
+        padding: 2rem 1rem;
+      }
+      
+      .sold-out-title {
+        font-size: 1.5rem;
+      }
+      
+      .sold-out-features {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+    
+    /* Animation */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .sold-out-section {
+      animation: fadeIn 0.6s ease-out;
+    }
+  </style>
+</head>
+<body>
+
+<!-- navbar -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top" style="background: linear-gradient(135deg, #2c3e50, #34495e);">
+    <div class="container container-card">
+        <a class="navbar-brand d-flex justify-content-between align-items-center order-lg-0" href="index.html">
+            <span class="text-uppercase fw-lighter fa-2x ms-2 text-white">PY</span>
+        </a>
+
+        <div class="order-lg-2 nav-btns">
+            <button type="button" class="btn position-relative" aria-label="Tìm kiếm">
+                <i class="fa fa-search text-white"></i>
+            </button>
+            <button type="button" class="btn position-relative" aria-label="Tài khoản"> 
+                <a href="signup.html" class="text-decoration-none">
+                    <i class="fa fa-user text-white"></i>
+                </a>
+            </button>
+            <button type="button" class="btn position-relative" aria-label="Giỏ hàng">
+                <a href="cart.html" class="text-decoration-none">
+                    <i class="fa fa-shopping-cart text-white">
+                        <span class="quantity">0</span>
+                    </i>
+                </a>
+            </button>
+        </div>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse order-lg-1" id="navMenu">
+            <ul class="navbar-nav mx-auto text-center">
+                <li class="nav-item px-2 py-2">
+                    <a class="nav-link text-uppercase text-white" href="index.html">Trang chủ</a>
+                </li>
+                <li class="nav-item px-2 py-2">
+                    <a class="nav-link text-uppercase text-white" href="cart.html">Sản phẩm</a>
+                </li>
+                <li class="nav-item px-2 py-2">
+                    <a class="nav-link text-uppercase text-white" href="outlet.html">Outlet</a>
+                </li>
+                <li class="nav-item px-2 py-2 border-0">
+                    <a class="nav-link text-uppercase text-white" href="phobien.html">Phổ biến</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<!-- end of navbar -->
+
+<div class="container">
+    <div class="row cart-container">
+        <!-- Sidebar -->
+        <div class="col-lg-3 col-md-4">
+            <div id="sidebar">
+                <h3>GIỎ HÀNG</h3>
+                <div id="cart">
+                    <span class="empty">Chưa có sản phẩm trong giỏ hàng.</span>       
+                </div>
+                
+                <h3>DANH MỤC</h3>
+                <div class="checklist categories">
+                    <ul>
+                        <li><a href="cart.html">Tất cả</a></li>
+                        <li><a href="jacket.html">Áo khoác</a></li>
+                        <li><a href="pant.html">Quần</a></li>
+                        <li><a href="tee.html">Áo phông</a></li>
+                        <li><a href="phukien.html">Phụ kiện</a></li>
+                        <li><a href="giay.html">Giày</a></li>
+                        <li><a href="trangsuc.html">Trang sức</a></li>
+                        <li><a href="khac.html">Khác</a></li>
+                    </ul>
+                </div>
+                
+                <h3>KÍCH THƯỚC</h3>
+                <div class="checklist sizes">
+                    <ul>
+                        <li><a href="#">XS</a></li>
+                        <li><a href="#">S</a></li>
+                        <li><a href="#">M</a></li>
+                        <li><a href="#">L</a></li>
+                        <li><a href="#">XL</a></li>
+                        <li><a href="#">XXL</a></li>
+                    </ul>        
+                </div>
+                
+                <h3>KHOẢNG GIÁ</h3>
+                <div class="price-range">
+                    <img src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/245657/price-range.png" alt="Khoảng giá sản phẩm" />
+                    <div class="d-flex justify-content-between mt-2">
+                        <small>0$</small>
+                        <small>200$</small>
+                    </div>
+                </div>
+                
+                <div id="checkout">
+                    <a href="snippets.html">Thanh toán</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-9 col-md-8">
+            <div class="sold-out-section">
+                <div class="sold-out-icon">
+                    <i class="fas fa-ban"></i>
+                </div>
+                
+                <h1 class="sold-out-title">SẢN PHẨM HIỆN TẠI NGƯNG BÁN</h1>
+                
+                <p class="sold-out-message">
+                    Chúng tôi xin lỗi vì sự bất tiện này. Sản phẩm bạn đang tìm kiếm hiện không còn được bán. 
+                    Tuy nhiên, chúng tôi có rất nhiều sản phẩm mới và hấp dẫn khác đang chờ bạn khám phá.
+                </p>
+                
+                <div class="row justify-content-center">
+                    <div class="col-auto">
+                        <a href="cart.html" class="btn btn-primary btn-lg me-3">
+                            <i class="fas fa-tshirt me-2"></i>Khám Phá Sản Phẩm Mới
+                        </a>
+                    </div>
+                    <div class="col-auto">
+                        <a href="outlet.html" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-tags me-2"></i>Xem Outlet
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sold-out-features">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h4 class="feature-title">Sản Phẩm Mới Hàng Tuần</h4>
+                        <p class="feature-desc">Cập nhật liên tục các mẫu thiết kế mới nhất</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <h4 class="feature-title">Miễn Phí Vận Chuyển</h4>
+                        <p class="feature-desc">Cho đơn hàng từ 500.000đ trở lên</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-undo-alt"></i>
+                        </div>
+                        <h4 class="feature-title">Đổi Trả Dễ Dàng</h4>
+                        <p class="feature-desc">Trong vòng 7 ngày với sản phẩm lỗi</p>
+                    </div>
+                </div>
+                
+                <div class="mt-5">
+                    <h4 class="mb-3">Có thể bạn quan tâm:</h4>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-tshirt fa-2x text-primary mb-3"></i>
+                                    <h6>Áo Phông Mới</h6>
+                                    <small class="text-muted">Bộ sưu tập 2024</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-vest fa-2x text-primary mb-3"></i>
+                                    <h6>Áo Khoác</h6>
+                                    <small class="text-muted">Thiết kế độc quyền</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-socks fa-2x text-primary mb-3"></i>
+                                    <h6>Phụ Kiện</h6>
+                                    <small class="text-muted">Hoàn thiện phong cách</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="js/cart.js"></script>
+
+<script>
+    // Simple cart functionality
+    $(document).ready(function() {
+        // Update cart quantity
+        function updateCartQuantity(quantity) {
+            $('.quantity').text(quantity);
+            if (quantity > 0) {
+                $('#cart .empty').hide();
+            } else {
+                $('#cart .empty').show();
+            }
+        }
+        
+        // Initialize cart
+        updateCartQuantity(0);
+        
+        // Add smooth scrolling
+        $('a[href^="#"]').on('click', function(event) {
+            var target = $(this.getAttribute('href'));
+            if (target.length) {
+                event.preventDefault();
+                $('html, body').stop().animate({
+                    scrollTop: target.offset().top - 100
+                }, 1000);
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

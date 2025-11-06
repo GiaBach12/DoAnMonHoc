@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PY Studio - Chi tiết sản phẩm TEE-DARKBASIC">
+    <title>TEE-DARKBASIC - PY Studio</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Boxicons -->
+    <link href='https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888; 
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555; 
+        }
+        
+        body {
+            background-color: #ecedee;
+        }
+        
+        .card {
+            border: none;
+            overflow: hidden;
+        }
+        
+        .thumbnail_images ul {
+            list-style: none;
+            justify-content: center;
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .thumbnail_images ul li {
+            margin: 5px;
+            padding: 5px;
+            border: 2px solid #eee;
+            cursor: pointer;
+            transition: all 0.5s;
+            border-radius: 5px;
+        }
+        
+        .thumbnail_images ul li:hover {
+            border: 2px solid #000;
+        }
+        
+        .main_image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            height: 400px;
+            width: 100%;
+            overflow: hidden;
+            background: #fff;
+        }
+        
+        .main_image img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+        
+        .heart {
+            height: 40px;
+            width: 40px;
+            background-color: #eaeaea;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .heart:hover {
+            background-color: #ff6b6b;
+            color: white;
+        }
+        
+        .content p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .ratings span {
+            font-size: 14px;
+            margin-left: 12px;
+            color: #666;
+        }
+        
+        .colors {
+            margin-top: 15px;
+        }
+        
+        .colors ul {
+            list-style: none;
+            display: flex;
+            padding-left: 0px;
+            flex-wrap: wrap;
+        }
+        
+        .colors ul li {
+            height: 30px;
+            width: 30px;
+            display: flex;
+            border-radius: 50%;
+            margin-right: 10px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .colors ul li:hover {
+            border: 2px solid #000;
+            transform: scale(1.1);
+        }
+        
+        .color-1 { background-color: #6c704d; }
+        .color-2 { background-color: #96918b; }
+        .color-3 { background-color: #68778e; }
+        .color-4 { background-color: #263f55; }
+        .color-5 { background-color: #000000; }
+        
+        .right-side {
+            position: relative;
+            padding: 2rem;
+        }
+        
+        .product-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #e74c3c;
+            margin: 1rem 0;
+        }
+        
+        .buttons .btn {
+            height: 50px;
+            min-width: 150px;
+            border-radius: 5px !important;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-dark {
+            background-color: #2c3e50;
+            border-color: #2c3e50;
+        }
+        
+        .btn-dark:hover {
+            background-color: #34495e;
+            border-color: #34495e;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-dark:hover {
+            transform: translateY(-2px);
+        }
+        
+        .sizes-selection {
+            margin: 1.5rem 0;
+        }
+        
+        .size-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        
+        .size-option {
+            padding: 8px 16px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .size-option:hover, .size-option.active {
+            border-color: #2c3e50;
+            background-color: #2c3e50;
+            color: white;
+        }
+        
+        .sidebar-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .sidebar-container h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 5px;
+        }
+        
+        .sidebar-container ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .sidebar-container ul li {
+            margin-bottom: 8px;
+        }
+        
+        .sidebar-container ul li a {
+            text-decoration: none;
+            color: #555;
+            transition: color 0.3s;
+            display: block;
+            padding: 5px 0;
+        }
+        
+        .sidebar-container ul li a:hover {
+            color: #e74c3c;
+            padding-left: 5px;
+        }
+        
+        .product-features {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .main_image {
+                height: 300px;
+            }
+            
+            .right-side {
+                padding: 1rem;
+            }
+            
+            .product-title {
+                font-size: 1.5rem;
+            }
+            
+            .buttons .btn {
+                min-width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- navbar -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top bg-dark">
+    <div class="container">
+        <a class="navbar-brand d-flex justify-content-between align-items-center order-lg-0" href="index.html">
+            <span class="text-uppercase fw-lighter fa-2x ms-2 text-white">PY</span>
+        </a>
+
+        <div class="order-lg-2 nav-btns">
+            <button type="button" class="btn position-relative" aria-label="Tìm kiếm">
+                <i class="fa fa-search text-white"></i>
+            </button>
+            <button type="button" class="btn position-relative" aria-label="Tài khoản"> 
+                <a href="signup.html" class="text-decoration-none">
+                    <i class="fa fa-user text-white"></i>
+                </a>
+            </button>
+            <button type="button" class="btn position-relative" aria-label="Giỏ hàng">
+                <a href="cart.html" class="text-decoration-none">
+                    <i class="fa fa-shopping-cart text-white">
+                        <span class="quantity badge bg-danger">0</span>
+                    </i>
+                </a>
+            </button>
+        </div>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse order-lg-1" id="navMenu">
+            <ul class="navbar-nav mx-auto text-center">
+                <li class="nav-item px-2 py-2">
+                    <a class="nav-link text-uppercase text-white" href="index.html">Trang chủ</a>
+                </li>
+                <li class="nav-item px-2 py-2">
+                    <a class="nav-link text-uppercase text-white" href="cart.html">Sản phẩm</a>
+                </li>
+                <li class="nav-item px-2 py-2">
+                    <a class="nav-link text-uppercase text-white" href="outlet.html">Outlet</a>
+                </li>
+                <li class="nav-item px-2 py-2 border-0">
+                    <a class="nav-link text-uppercase text-white" href="phobien.html">Phổ biến</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<!-- end of navbar -->
+
+<div class="container mt-5 mb-5 pt-5">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-3 col-md-4 d-none d-md-block">
+            <div class="sidebar-container">
+                <h3>GIỎ HÀNG</h3>
+                <div id="cart">
+                    <span class="empty text-muted">Chưa có sản phẩm trong giỏ hàng.</span>       
+                </div>
+                
+                <h3>DANH MỤC</h3>
+                <div class="checklist categories">
+                    <ul>
+                        <li><a href="cart.html">Tất cả</a></li>
+                        <li><a href="jacket.html">Áo khoác</a></li>
+                        <li><a href="pant.html">Quần</a></li>
+                        <li><a href="tee.html">Áo phông</a></li>
+                        <li><a href="phukien.html">Phụ kiện</a></li>
+                        <li><a href="giay.html">Giày</a></li>
+                        <li><a href="trangsuc.html">Trang sức</a></li>
+                        <li><a href="khac.html">Khác</a></li>
+                    </ul>
+                </div>
+
+                <h3>KÍCH THƯỚC</h3>
+                <div class="checklist sizes">
+                    <ul>
+                        <li><a href="#">XS</a></li>
+                        <li><a href="#">S</a></li>
+                        <li><a href="#">M</a></li>
+                        <li><a href="#">L</a></li>
+                        <li><a href="#">XL</a></li>
+                        <li><a href="#">XXL</a></li>
+                    </ul>        
+                </div>
+                
+                <h3>KHOẢNG GIÁ</h3>
+                <div class="price-range">
+                    <img src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/245657/price-range.png" alt="Khoảng giá từ 0$ đến 200$" class="img-fluid">
+                    <p class="mt-2 mb-0 text-center">0$ - 200$</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Product Content -->
+        <div class="col-lg-9 col-md-8">
+            <div class="card shadow-sm">
+                <div class="row g-0">
+                    <!-- Product Images -->
+                    <div class="col-md-6 border-end">
+                        <div class="d-flex flex-column justify-content-center p-3">
+                            <div class="main_image">
+                                <img src="images/ao1.jpeg" id="main_product_image" alt="TEE-DARKBASIC - Áo thun basic màu tối" width="350">
+                            </div>
+                            <div class="thumbnail_images">
+                                <ul id="thumbnail">
+                                    <li><img onclick="changeImage(this)" src="images/ao1-3.jpeg" alt="TEE-DARKBASIC - Góc nhìn 1" width="70"></li>
+                                    <li><img onclick="changeImage(this)" src="images/ao1.jpeg" alt="TEE-DARKBASIC - Góc nhìn 2" width="70"></li>
+                                    <li><img onclick="changeImage(this)" src="images/ao1-3.jpeg" alt="TEE-DARKBASIC - Góc nhìn 3" width="70"></li>
+                                    <li><img onclick="changeImage(this)" src="images/ao1-2.jpeg" alt="TEE-DARKBASIC - Góc nhìn 4" width="70"></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Details -->
+                    <div class="col-md-6">
+                        <div class="p-3 right-side">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h1 class="product-title">TEE-DARKBASIC</h1>
+                                <span class="heart" onclick="toggleWishlist(this)">
+                                    <i class='bx bx-heart'></i>
+                                </span>
+                            </div>
+                            
+                            <div class="content mb-3">
+                                <p>Áo thun basic chất liệu cotton cao cấp, form rộng thoải mái, phù hợp cho mọi hoạt động hàng ngày. Sản phẩm lý tưởng cho mùa hè với khả năng thấm hút mồ hôi tốt.</p>
+                            </div>
+                            
+                            <div class="price">$58.00</div>
+                            
+                            <div class="ratings d-flex flex-row align-items-center mb-4">
+                                <div class="d-flex flex-row text-warning">
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bx-star'></i>
+                                </div>
+                                <span class="ms-2">441 đánh giá</span>
+                            </div>
+                            
+                            <!-- Color Selection -->
+                            <div class="mt-4">
+                                <span class="fw-bold">Màu sắc</span>
+                                <div class="colors">
+                                    <ul id="marker">
+                                        <li class="color-1" onclick="selectColor(this)" title="Xanh olive"></li>
+                                        <li class="color-2" onclick="selectColor(this)" title="Xám"></li>
+                                        <li class="color-3" onclick="selectColor(this)" title="Xanh dương"></li>
+                                        <li class="color-4" onclick="selectColor(this)" title="Xanh navy"></li>
+                                        <li class="color-5" onclick="selectColor(this)" title="Đen"></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <!-- Size Selection -->
+                            <div class="sizes-selection">
+                                <span class="fw-bold">Kích thước</span>
+                                <div class="size-options">
+                                    <span class="size-option active" onclick="selectSize(this)">XS</span>
+                                    <span class="size-option" onclick="selectSize(this)">S</span>
+                                    <span class="size-option" onclick="selectSize(this)">M</span>
+                                    <span class="size-option" onclick="selectSize(this)">L</span>
+                                    <span class="size-option" onclick="selectSize(this)">XL</span>
+                                    <span class="size-option" onclick="selectSize(this)">XXL</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Action Buttons -->
+                            <div class="buttons d-flex flex-row mt-5 gap-3">
+                                <button class="btn btn-outline-dark">
+                                    <a href="snippets.html" class="text-decoration-none text-dark">MUA NGAY</a>
+                                </button>
+                                <button class="btn btn-dark" onclick="addToCart()">THÊM VÀO GIỎ</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product Features -->
+            <div class="product-features">
+                <h3 class="mb-4">THÔNG TIN SẢN PHẨM</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>ĐẶC ĐIỂM NỔI BẬT</h5>
+                        <ul>
+                            <li>Chất liệu: 100% Cotton</li>
+                            <li>Form áo: Regular Fit</li>
+                            <li>Độ dày: Vừa phải</li>
+                            <li>Co giãn: 4 chiều</li>
+                            <li>Phù hợp: Mặc hàng ngày, đi làm, đi chơi</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>HƯỚNG DẪN BẢO QUẢN</h5>
+                        <ul>
+                            <li>Giặt ở nhiệt độ bình thường</li>
+                            <li>Không sử dụng chất tẩy rửa mạnh</li>
+                            <li>Phơi trong bóng râm</li>
+                            <li>Ủi ở nhiệt độ thấp</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Change main product image
+    function changeImage(element) {
+        var main_product_image = document.getElementById('main_product_image');
+        main_product_image.src = element.src;
+    }
+    
+    // Select color
+    function selectColor(element) {
+        document.querySelectorAll('#marker li').forEach(item => {
+            item.style.borderColor = 'transparent';
+        });
+        element.style.borderColor = '#000';
+    }
+    
+    // Select size
+    function selectSize(element) {
+        document.querySelectorAll('.size-option').forEach(item => {
+            item.classList.remove('active');
+        });
+        element.classList.add('active');
+    }
+    
+    // Toggle wishlist
+    function toggleWishlist(element) {
+        element.classList.toggle('active');
+        const icon = element.querySelector('i');
+        if (element.classList.contains('active')) {
+            icon.className = 'bx bxs-heart';
+            element.style.backgroundColor = '#ff6b6b';
+            element.style.color = 'white';
+        } else {
+            icon.className = 'bx bx-heart';
+            element.style.backgroundColor = '#eaeaea';
+            element.style.color = 'inherit';
+        }
+    }
+    
+    // Add to cart
+    function addToCart() {
+        const quantityElement = document.querySelector('.quantity');
+        let currentQuantity = parseInt(quantityElement.textContent) || 0;
+        quantityElement.textContent = currentQuantity + 1;
+        
+        // Show success message
+        alert('Đã thêm sản phẩm vào giỏ hàng!');
+    }
+    
+    // Prevent default behavior for empty links
+    document.addEventListener('DOMContentLoaded', function() {
+        const emptyLinks = document.querySelectorAll('a[href="#"]');
+        emptyLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

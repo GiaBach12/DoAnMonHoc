@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Thanh Toán - PY Studio</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href='https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css' rel='stylesheet'>
+    <!-- Font Awesome -->
+    <link href='https://use.fontawesome.com/releases/v5.8.1/css/all.css' rel='stylesheet'>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/sniper.css">
+    
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8B7355; 
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6B5B3D; 
+        }
+        
+        body {
+            background: #FAF7F2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #5D4037;
+        }
+        
+        .rounded {
+            border-radius: 1rem;
+        }
+        
+        .nav-pills .nav-link {
+            color: #8B7355;
+            background: #F5F0E6;
+            margin: 0 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-pills .nav-link.active {
+            color: white;
+            background: #8B7355;
+            border: none;
+        }
+        
+        .nav-pills .nav-link:hover:not(.active) {
+            background: #E8DFD1;
+            color: #6B5B3D;
+        }
+        
+        input[type="radio"] {
+            margin-right: 5px;
+        }
+        
+        .bold {
+            font-weight: bold;
+        }
+        
+        /* Mocha Latte Color Scheme */
+        .mocha-bg {
+            background-color: #FAF7F2;
+        }
+        
+        .mocha-card {
+            background: #FFFFFF;
+            border: 1px solid #E8DFD1;
+            box-shadow: 0 4px 15px rgba(139, 115, 85, 0.1);
+        }
+        
+        .mocha-primary {
+            background-color: #8B7355;
+            border-color: #8B7355;
+            color: white;
+        }
+        
+        .mocha-primary:hover {
+            background-color: #6B5B3D;
+            border-color: #6B5B3D;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 115, 85, 0.3);
+        }
+        
+        .mocha-text {
+            color: #5D4037;
+        }
+        
+        .mocha-light {
+            color: #8B7355;
+        }
+        
+        .form-control {
+            border: 2px solid #E8DFD1;
+            border-radius: 8px;
+            
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: #FDFCFA;
+        }
+        
+        .form-control:focus {
+            border-color: #8B7355;
+            box-shadow: 0 0 0 0.2rem rgba(139, 115, 85, 0.25);
+            background: #FFFFFF;
+        }
+        
+        .input-group-text {
+            background: #F5F0E6;
+            border: 2px solid #E8DFD1;
+            color: #8B7355;
+        }
+        
+        .card-header {
+            background: #F9F5F0;
+            border-bottom: 1px solid #E8DFD1;
+            padding: 1.5rem;
+        }
+        
+        .card-footer {
+            background: #F9F5F0;
+            border-top: 1px solid #E8DFD1;
+            padding: 1.5rem;
+        }
+        
+        .display-6 {
+            color: #5D4037;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .text-muted {
+            color: #8B7355 !important;
+        }
+        
+        /* Custom checkbox and radio */
+        .form-check-input:checked {
+            background-color: #8B7355;
+            border-color: #8B7355;
+        }
+        
+        /* Tooltip customization */
+        .tooltip .tooltip-inner {
+            background-color: #8B7355;
+            color: white;
+            border-radius: 6px;
+            padding: 8px 12px;
+        }
+        
+        .tooltip.bs-tooltip-top .arrow::before {
+            border-top-color: #8B7355;
+        }
+        
+        /* Payment method icons */
+        .fa-cc-visa, .fa-cc-mastercard, .fa-cc-amex {
+            color: #8B7355;
+        }
+        
+        /* Hover effects */
+        .btn {
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border-radius: 8px;
+        }
+        
+        /* Order summary section */
+        .order-summary {
+            background: #F9F5F0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #E8DFD1;
+        }
+        
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        
+        .order-total {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #5D4037;
+            border-top: 2px solid #8B7355;
+            padding-top: 15px;
+        }
+        
+        /* Security badges */
+        .security-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            opacity: 0.8;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .nav-pills .nav-link {
+                font-size: 14px;
+                padding: 8px 12px;
+            }
+            
+            .display-6 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* Loading animation for payment processing */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .processing {
+            animation: pulse 1.5s infinite;
+        }
+        
+        /* Success state */
+        .btn-success {
+            background-color: #4CAF50;
+            border-color: #4CAF50;
+        }
+    </style>
+</head>
+<body class='mocha-bg'>
+    <!-- navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top" style="background: linear-gradient(135deg, #8B7355 0%, #6B5B3D 100%);">
+        <div class="container container-card">
+            <a class="navbar-brand d-flex justify-content-between align-items-center order-lg-0" href="index.html">
+                <span class="text-uppercase fw-lighter fa-2x ms-2 text-white">PY</span>
+            </a>
+
+            <div class="order-lg-2 nav-btns">
+                <button type="button" class="btn position-relative">
+                    <i class="fa fa-search text-white"></i>
+                </button>
+                <button type="button" class="btn position-relative"> 
+                    <a href="signup.html" class="text-decoration-none">
+                        <i class="fa fa-user text-white"></i>
+                    </a>
+                </button>
+                <button type="button" class="btn position-relative">
+                    <a href="cart.html" class="text-decoration-none">
+                        <i class="fa fa-shopping-cart text-white">
+                            <span class="quantity badge" style="background: #D2B48C; color: #5D4037;">0</span>
+                        </i>
+                    </a>
+                </button>
+            </div>
+
+            <button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse order-lg-1" id="navMenu">
+                <ul class="navbar-nav mx-auto text-center">
+                    <li class="nav-item px-2 py-2">
+                        <a class="nav-link text-uppercase text-white" href="index.html">Trang chủ</a>
+                    </li>
+                    <li class="nav-item px-2 py-2">
+                        <a class="nav-link text-uppercase text-white" href="cart.html">Sản phẩm</a>
+                    </li>
+                    <li class="nav-item px-2 py-2">
+                        <a class="nav-link text-uppercase text-white" href="outlet.html">Outlet</a>
+                    </li>
+                    <li class="nav-item px-2 py-2 border-0">
+                        <a class="nav-link text-uppercase text-white" href="phobien.html">Phổ biến</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- end of navbar -->
+
+    <div class="container py-5">
+        <!-- Header -->
+        <div class="row mb-4 mt-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-6">THANH TOÁN ĐƠN HÀNG</h1>
+                <p class="text-muted">Hoàn tất đơn hàng của bạn với phương thức thanh toán an toàn</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card mocha-card">
+                    <div class="card-header">
+                        <div class="bg-white shadow-sm pt-4 pl-2 pr-2 pb-2 rounded">
+                            <!-- Credit card form tabs -->
+                            <ul role="tablist" class="nav bg-light nav-pills rounded nav-fill mb-3">
+                                <li class="nav-item"> 
+                                    <a data-toggle="pill" href="#credit-card" class="nav-link active"> 
+                                        <i class="fas fa-credit-card mr-2"></i> Thẻ Tín Dụng/Ghi Nợ 
+                                    </a> 
+                                </li>
+                                <li class="nav-item"> 
+                                    <a data-toggle="pill" href="#paypal" class="nav-link"> 
+                                        <i class="fab fa-paypal mr-2"></i> Paypal 
+                                    </a> 
+                                </li>
+                                <li class="nav-item"> 
+                                    <a data-toggle="pill" href="#net-banking" class="nav-link"> 
+                                        <i class="fas fa-mobile-alt mr-2"></i> Chuyển Khoản Ngân Hàng 
+                                    </a> 
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Credit card form content -->
+                        <div class="tab-content">
+                            <!-- credit card info-->
+                            <div id="credit-card" class="tab-pane fade show active pt-3">
+                                <form role="form" id="creditCardForm">
+                                    <div class="form-group">
+                                        <label for="username" class="mocha-text">
+                                            <h6>HỌ VÀ TÊN</h6>
+                                        </label> 
+                                        <input type="text" name="username" placeholder="Nhập họ tên của bạn" required class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cardNumber" class="mocha-text">
+                                            <h6>SỐ THẺ</h6>
+                                        </label>
+                                        <div class="input-group"> 
+                                            <input type="text" name="cardNumber" placeholder="Nhập số thẻ" class="form-control" required pattern="[0-9]{13,16}">
+                                            <div class="input-group-append"> 
+                                                <span class="input-group-text text-muted"> 
+                                                    <i class="fab fa-cc-visa mx-1"></i> 
+                                                    <i class="fab fa-cc-mastercard mx-1"></i> 
+                                                    <i class="fab fa-cc-amex mx-1"></i> 
+                                                </span> 
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-8">
+                                            <div class="form-group">
+                                                <label class="mocha-text">
+                                                    <h6>NGÀY HẾT HẠN</h6>
+                                                </label>
+                                                <div class="input-group"> 
+                                                    <input type="number" placeholder="MM" name="expMonth" class="form-control" required min="1" max="12"> 
+                                                    <input type="number" placeholder="YY" name="expYear" class="form-control" required min="23" max="40"> 
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <div class="form-group mb-4">
+                                                <label data-toggle="tooltip" title="Mã CVV gồm ba chữ số ở mặt sau thẻ của bạn" class="mocha-text">
+                                                    <h6>CVV <i class="fa fa-question-circle d-inline"></i></h6>
+                                                </label> 
+                                                <input type="text" required class="form-control" pattern="[0-9]{3,4}">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer text-center">
+                                        <button type="submit" class="btn mocha-primary btn-block shadow-sm" id="confirmPayment">
+                                            <i class="fas fa-lock mr-2"></i> XÁC NHẬN THANH TOÁN
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <!-- Paypal info -->
+                            <div id="paypal" class="tab-pane fade pt-3">
+                                <h6 class="pb-2 mocha-text">Chọn loại tài khoản PayPal của bạn</h6>
+                                <div class="form-group">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="paypalType" id="domestic" value="domestic" checked>
+                                        <label class="form-check-label mocha-text" for="domestic">Trong nước</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="paypalType" id="international" value="international">
+                                        <label class="form-check-label mocha-text" for="international">Quốc tế</label>
+                                    </div>
+                                </div>
+                                <p>
+                                    <button type="button" class="btn mocha-primary">
+                                        <i class="fab fa-paypal mr-2"></i> Đăng nhập PayPal
+                                    </button>
+                                </p>
+                                <p class="text-muted">
+                                    Lưu ý: Sau khi nhấp vào nút, bạn sẽ được chuyển đến một cổng thanh toán an toàn. 
+                                    Sau khi hoàn tất quá trình thanh toán, bạn sẽ được chuyển hướng trở lại trang web để xem chi tiết đơn hàng của mình.
+                                </p>
+                            </div>
+
+                            <!-- Bank transfer info -->
+                            <div id="net-banking" class="tab-pane fade pt-3">
+                                <div class="form-group">
+                                    <label for="bankSelect" class="mocha-text">
+                                        <h6>Chọn ngân hàng của bạn</h6>
+                                    </label> 
+                                    <select class="form-control" id="bankSelect">
+                                        <option value="" selected disabled>--Vui lòng chọn ngân hàng của bạn--</option>
+                                        <option>Vietcombank</option>
+                                        <option>Techcombank</option>
+                                        <option>BIDV</option>
+                                        <option>Agribank</option>
+                                        <option>MB Bank</option>
+                                        <option>VPBank</option>
+                                        <option>ACB</option>
+                                        <option>Sacombank</option>
+                                        <option>TPBank</option>
+                                        <option>VietinBank</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <p>
+                                        <button type="button" class="btn mocha-primary">
+                                            <i class="fas fa-mobile-alt mr-2"></i> Tiến hành thanh toán
+                                        </button>
+                                    </p>
+                                </div>
+                                <p class="text-muted">
+                                    Lưu ý: Sau khi nhấp vào nút, bạn sẽ được chuyển đến một cổng thanh toán an toàn. 
+                                    Sau khi hoàn tất quá trình thanh toán, bạn sẽ được chuyển hướng trở lại trang web để xem chi tiết đơn hàng của mình.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary mocha-card mt-4">
+                    <h5 class="mocha-text mb-3">TÓM TẮT ĐƠN HÀNG</h5>
+                    <div class="order-item">
+                        <span>TEE-DARKBASIC x 1</span>
+                        <span class="mocha-text">$58.00</span>
+                    </div>
+                    <div class="order-item">
+                        <span>BOMBER-V1 x 1</span>
+                        <span class="mocha-text">$69.00</span>
+                    </div>
+                    <div class="order-item">
+                        <span>Phí vận chuyển</span>
+                        <span class="mocha-text">$5.00</span>
+                    </div>
+                    <div class="order-item">
+                        <span>Thuế (VAT 10%)</span>
+                        <span class="mocha-text">$13.20</span>
+                    </div>
+                    <div class="order-total text-right">
+                        <span>TỔNG CỘNG: $145.20</span>
+                    </div>
+                </div>
+
+                <!-- Security Badges -->
+                <div class="security-badges">
+                    <i class="fas fa-shield-alt fa-2x" style="color: #8B7355;" title="Bảo mật SSL"></i>
+                    <i class="fas fa-lock fa-2x" style="color: #8B7355;" title="Thanh toán an toàn"></i>
+                    <i class="fas fa-user-shield fa-2x" style="color: #8B7355;" title="Bảo vệ người dùng"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js'></script>
+    <script src='https://stackpath.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.bundle.min.js'></script>
+    
+    <script>
+        $(function() {
+            $('[data-toggle="tooltip"]').tooltip();
+            
+            // Payment form handling
+            $('#creditCardForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                const confirmBtn = $('#confirmPayment');
+                const originalText = confirmBtn.html();
+                
+                // Show processing state
+                confirmBtn.html('<i class="fas fa-spinner fa-spin mr-2"></i> ĐANG XỬ LÝ...');
+                confirmBtn.addClass('processing');
+                confirmBtn.prop('disabled', true);
+                
+                // Simulate payment processing
+                setTimeout(function() {
+                    confirmBtn.removeClass('processing');
+                    confirmBtn.addClass('btn-success');
+                    confirmBtn.html('<i class="fas fa-check mr-2"></i> THANH TOÁN THÀNH CÔNG!');
+                    
+                    // Redirect to success page after 2 seconds
+                    setTimeout(function() {
+                        window.location.href = 'order-success.html';
+                    }, 2000);
+                }, 3000);
+            });
+            
+            // Prevent default behavior for empty links
+            $('a[href="#"]').on('click', function(e) {
+                e.preventDefault();
+            });
+            
+            // Format card number input
+            $('input[name="cardNumber"]').on('input', function() {
+                let value = $(this).val().replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                let matches = value.match(/\d{4,16}/g);
+                let match = matches && matches[0] || '';
+                let parts = [];
+                
+                for (let i = 0, len = match.length; i < len; i += 4) {
+                    parts.push(match.substring(i, i + 4));
+                }
+                
+                if (parts.length) {
+                    $(this).val(parts.join(' '));
+                }
+            });
+        });
+    </script>
+</body>
+</html>
